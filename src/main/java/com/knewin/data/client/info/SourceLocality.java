@@ -1,5 +1,7 @@
 package com.knewin.data.client.info;
 
+import java.util.Objects;
+
 /**
  * Class that contains the source locality filter information.
  *
@@ -15,6 +17,17 @@ public class SourceLocality {
 
 	private String city;
 
+	private SourceLocality(final Builder builder) {
+		inclusive = builder.inclusive;
+		country = builder.country;
+		state = builder.state;
+		city = builder.city;
+	}
+
+
+	public SourceLocality() {
+	}
+
 
 	/**
 	 * Get the inclusive filter.
@@ -22,7 +35,7 @@ public class SourceLocality {
 	 * @return the inclusive filter
 	 */
 	public Boolean getInclusive() {
-		return this.inclusive;
+		return inclusive;
 	}
 
 
@@ -43,7 +56,7 @@ public class SourceLocality {
 	 * @return the country name
 	 */
 	public String getCountry() {
-		return this.country;
+		return country;
 	}
 
 
@@ -63,7 +76,7 @@ public class SourceLocality {
 	 * @return the state name
 	 */
 	public String getState() {
-		return this.state;
+		return state;
 	}
 
 
@@ -83,7 +96,7 @@ public class SourceLocality {
 	 * @return the city name
 	 */
 	public String getCity() {
-		return this.city;
+		return city;
 	}
 
 
@@ -98,14 +111,14 @@ public class SourceLocality {
 
 
 	@Override
+	public String toString() {
+		return "SourceLocality [inclusive=" + inclusive + ", country=" + country + ", state=" + state + ", city=" + city + "]";
+	}
+
+
+	@Override
 	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + ((this.city == null) ? 0 : this.city.hashCode());
-		result = prime * result + ((this.country == null) ? 0 : this.country.hashCode());
-		result = prime * result + ((this.inclusive == null) ? 0 : this.inclusive.hashCode());
-		result = prime * result + ((this.state == null) ? 0 : this.state.hashCode());
-		return result;
+		return Objects.hash(city, country, inclusive, state);
 	}
 
 
@@ -117,46 +130,60 @@ public class SourceLocality {
 		if (obj == null) {
 			return false;
 		}
-		if (this.getClass() != obj.getClass()) {
+		if (getClass() != obj.getClass()) {
 			return false;
 		}
 		final SourceLocality other = (SourceLocality) obj;
-		if (this.city == null) {
-			if (other.city != null) {
-				return false;
-			}
-		} else if (!this.city.equals(other.city)) {
-			return false;
-		}
-		if (this.country == null) {
-			if (other.country != null) {
-				return false;
-			}
-		} else if (!this.country.equals(other.country)) {
-			return false;
-		}
-		if (this.inclusive == null) {
-			if (other.inclusive != null) {
-				return false;
-			}
-		} else if (!this.inclusive.equals(other.inclusive)) {
-			return false;
-		}
-		if (this.state == null) {
-			if (other.state != null) {
-				return false;
-			}
-		} else if (!this.state.equals(other.state)) {
-			return false;
-		}
-		return true;
+		return Objects.equals(city, other.city) && Objects.equals(country, other.country)
+			&& Objects.equals(inclusive, other.inclusive) && Objects.equals(state, other.state);
 	}
 
 
-	@Override
-	public String toString() {
-		return "SourceLocality [inclusive=" + this.inclusive + ", country=" + this.country + ", state=" + this.state
-			+ ", city=" + this.city + "]";
+	public static Builder builder() {
+		return new Builder();
+	}
+
+	public static final class Builder {
+
+		private Boolean inclusive;
+
+		private String country;
+
+		private String state;
+
+		private String city;
+
+		private Builder() {
+		}
+
+
+		public Builder withInclusive(final Boolean inclusive) {
+			this.inclusive = inclusive;
+			return this;
+		}
+
+
+		public Builder withCountry(final String country) {
+			this.country = country;
+			return this;
+		}
+
+
+		public Builder withState(final String state) {
+			this.state = state;
+			return this;
+		}
+
+
+		public Builder withCity(final String city) {
+			this.city = city;
+			return this;
+		}
+
+
+		public SourceLocality build() {
+			return new SourceLocality(this);
+		}
 	}
 
 }

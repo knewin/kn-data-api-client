@@ -11,6 +11,10 @@ public abstract class MediaRequestFilter {
 
 	private Set<Integer> sourceIds;
 
+	private Set<Integer> excludeSourceIds;
+
+	private Set<SourceLocality> sourceLocalities;
+
 	private Set<String> languages;
 
 	private String sinceBroadcast;
@@ -30,6 +34,26 @@ public abstract class MediaRequestFilter {
 
 	public void setSourceIds(final Set<Integer> sourceIds) {
 		this.sourceIds = sourceIds;
+	}
+
+
+	public Set<Integer> getExcludeSourceIds() {
+		return excludeSourceIds;
+	}
+
+
+	public void setExcludeSourceIds(final Set<Integer> excludeSourceIds) {
+		this.excludeSourceIds = excludeSourceIds;
+	}
+
+
+	public Set<SourceLocality> getSourceLocalities() {
+		return sourceLocalities;
+	}
+
+
+	public void setSourceLocalities(final Set<SourceLocality> sourceLocalities) {
+		this.sourceLocalities = sourceLocalities;
 	}
 
 
@@ -95,9 +119,10 @@ public abstract class MediaRequestFilter {
 
 	@Override
 	public String toString() {
-		return "MediaRequestFilter [sourceIds=" + sourceIds + ", languages=" + languages + ", sinceBroadcast=" + sinceBroadcast
-			+ ", untilBroadcast=" + untilBroadcast + ", sinceCrawled=" + sinceCrawled + ", untilCrawled=" + untilCrawled
-			+ ", edited=" + edited + "]";
+		return "MediaRequestFilter [sourceIds=" + sourceIds + ", excludeSourceIds=" + excludeSourceIds + ", sourceLocalities="
+			+ sourceLocalities + ", languages=" + languages + ", sinceBroadcast=" + sinceBroadcast + ", untilBroadcast="
+			+ untilBroadcast + ", sinceCrawled=" + sinceCrawled + ", untilCrawled=" + untilCrawled + ", edited=" + edited
+			+ "]";
 	}
 
 }

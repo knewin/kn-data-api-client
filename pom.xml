@@ -4,7 +4,7 @@
 	<groupId>com.knewin</groupId>
 	<artifactId>com.knewin.data.client</artifactId>
 	<packaging>jar</packaging>
-	<version>7.0.0</version>
+	<version>8.0.0</version>
 	<url>https://github.com/knewin/kn-data-api-client</url>
 
 	<properties>
