@@ -46,7 +46,6 @@ public class NewsQueryFilter {
 
 	private EditedNewsFilter edited;
 
-	@SerializedName("input_type")
 	private Set<String> inputTypes;
 
 	public Set<Integer> getSourceIdList() {
